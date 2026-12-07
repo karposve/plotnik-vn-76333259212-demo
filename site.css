@@ -34,7 +34,7 @@ p { text-wrap: pretty; }
 /* первый экран: огромное слово слева, вертикальное фото справа до края */
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: calc(100svh - 73px); border-bottom: 1px solid var(--v-ink); }
 .hero-text { padding: 48px 48px 40px max(32px, calc((100vw - 1280px) / 2 + 32px)); display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; }
-.mega { margin: 0 0 auto; font-size: clamp(72px, 11.4vw, 176px); font-weight: 500; line-height: .82; letter-spacing: -0.05em; margin-left: -0.06em; }
+.mega { margin: 0 0 auto; font-size: clamp(56px, 8.6vw, 136px); white-space: nowrap; font-weight: 500; line-height: .82; letter-spacing: -0.05em; margin-left: -0.06em; }
 .hero h1 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; letter-spacing: -0.02em; max-width: 18em; }
 .lead { margin: 0; max-width: 34em; color: var(--v-ink-soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -160,3 +160,16 @@ figcaption { margin-top: 10px; font-size: 15px; color: var(--v-ink-mute); }
   .dock .btn { min-height: 50px; padding: 12px 14px; font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dock { transition: none; } }
+
+/* страхи заказчика: три боли ниши и ответы фактами из отзывов */
+.boli { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.boli article { padding: 0 28px 0 0; }
+.boli article + article { padding-left: 28px; border-left: 1px solid var(--v-ink); }
+.boli h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.02em; min-height: 2.3em; }
+.boli-fact { margin: 20px 0 14px; padding-top: 14px; border-top: 1px solid var(--v-ink); font-size: clamp(36px, 4.2vw, 56px); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+.boli p:not(.boli-fact) { margin: 0 0 12px; font-size: 17px; color: var(--v-ink-soft); }
+@media (max-width: 960px) {
+  .boli { grid-template-columns: 1fr; }
+  .boli article, .boli article + article { padding: 0 0 32px; border-left: 0; }
+  .boli h3 { min-height: 0; }
+}
